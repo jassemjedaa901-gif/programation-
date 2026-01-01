@@ -1,0 +1,29 @@
+ALGORITHM OrthogonalVectors
+VAR
+    n, k, i : INTEGER
+    v1, v2 : ARRAY OF REAL
+    ps : REAL
+
+BEGIN
+    READ k   /* number of vector pairs */
+
+    FOR i ← 1 TO k DO
+        READ n
+
+        FOR j ← 1 TO n DO
+            READ v1[j]
+        END_FOR
+
+        FOR j ← 1 TO n DO
+            READ v2[j]
+        END_FOR
+
+        CALL dot_product(v1, v2, n, ps)
+
+        IF ps = 0 THEN
+            WRITE "Vectors are orthogonal"
+        ELSE
+            WRITE "Vectors are not orthogonal"
+        END_IF
+    END_FOR
+END

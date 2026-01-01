@@ -1,0 +1,57 @@
+ALGORITHM SumDistinct
+VAR
+    n1, n2, i, j : INTEGER
+    set1, set2 : ARRAY OF INTEGER
+    sum : INTEGER
+    found : BOOLEAN
+
+BEGIN
+    READ n1
+    FOR i ← 1 TO n1 DO
+        READ set1[i]
+    END_FOR
+
+    READ n2
+    FOR i ← 1 TO n2 DO
+        READ set2[i]
+    END_FOR
+
+    sum ← 0
+
+    /* Elements of set1 not in set2 */
+    FOR i ← 1 TO n1 DO
+        found ← FALSE
+        FOR j ← 1 TO n2 DO
+            IF set1[i] = set2[j] THEN
+                found ← TRUE
+            END_IF
+        END_FOR
+        IF found = FALSE THEN
+            sum ← sum + set1[i]
+        END_IF
+    END_FOR
+
+    /* Elements of set2 not in set1 */
+    FOR i ← 1 TO n2 DO
+        found ← FALSE
+        FOR j ← 1 TO n1 DO
+            IF set2[i] = set1[j] THEN
+                found ← TRUE
+            END_IF
+        END_FOR
+        IF found = FALSE THEN
+            sum ← sum + set2[i]
+        END_IF
+    END_FOR
+
+    WRITE sum
+END
+
+
+exemple :
+
+Set1 = [3,1,7,9]
+Set2 = [2,4,1,9,3]
+
+Distinct = 7, 2, 4
+Sum = 13
